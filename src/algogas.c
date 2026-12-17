@@ -80,7 +80,15 @@ void Sources(real dt) {
   // NOW: Vx INITIAL X VELOCITY, Vx_temp UPDATED X VELOCITY FROM SOURCE TERMS + ARTIFICIAL VISCOSITY
 
 #ifdef ADIABATIC
- if(Fluidtype == GAS) FARGO_SAFE(SubStep3(dt));
+  if (Fluidtype == GAS) {
+#ifdef REAPPLY_PHYSICAL_BC
+    // Use the prescribed face velocities in the pressure-work divergence.
+    FARGO_SAFE(copy_velocities(VTEMP2V));
+    FARGO_SAFE(boundaries());
+    FARGO_SAFE(copy_velocities(V2VTEMP));
+#endif
+    FARGO_SAFE(SubStep3(dt));
+  }
 #endif
     
   GiveSpecificTime (t_Hydro);
