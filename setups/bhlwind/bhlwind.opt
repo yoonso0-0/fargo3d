@@ -1,0 +1,17 @@
+# BEGIN
+# Axisymmetric wind from a central gravitating object in an axial stream.
+# END
+FLUIDS := 0
+NFLUIDS = 1
+FARGO_OPT += -DNFLUIDS=${NFLUIDS} -DY -DZ
+FARGO_OPT += -DSPHERICAL -DADIABATIC -DPASSIVE_TRACER -DPOTENTIAL -DSTANDARD
+# The setup potential supplies all of the central gravity through GM.
+FARGO_OPT += -DNODEFAULTSTAR
+FARGO_OPT += -DREAPPLY_PHYSICAL_BC
+
+# The CUDA blocks cover radius and colatitude.
+ifeq (${GPU}, 1)
+FARGO_OPT += -DBLOCK_X=1
+FARGO_OPT += -DBLOCK_Y=32
+FARGO_OPT += -DBLOCK_Z=4
+endif
