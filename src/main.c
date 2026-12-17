@@ -257,6 +257,8 @@ OMEGAFRAME (which is used afterwards to build the initial Vx field. */
       PhysicalTime  = GetfromPlanetFile (NbRestart, 9, 0);
       OMEGAFRAME  = GetfromPlanetFile (NbRestart, 10, 0);
       RestartPlanetarySystem (NbRestart, Sys);
+    } else {
+      PhysicalTime = begin_i * DT;
     }
   }
   else {
