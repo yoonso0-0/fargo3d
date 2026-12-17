@@ -35,6 +35,16 @@ two CPU ranks and writes to `outputs/bhlwind_accretion`.
 mpiexec -n 2 ./fargo3d setups/bhlwind/bhlwind_accretion.par
 ```
 
+The stream meets the wind head-on along the upstream axis θ = 0. Within
+8.5 cells of a pole, the polar velocity update uses geometric weights.
+These keep the flow next to the axis regular; plain volume weights there
+pile shocked stream gas onto the axis and dent the wind front. Keep cells
+near the axis roughly square, with dr ≈ r dθ. On cells twice as long
+radially as they are wide, a needle of wind one or two cells across can
+still grow along the axis. `utils/python/logmesh.py` gives `Ny` and `Nz`
+for square cells on a log-r mesh. Even so, treat features only a cell or
+two wide on the axis as suspect.
+
 A uniform ambient stream travels along −z. The outer boundary supplies
 this stream upstream and permits only outward radial flow downstream.
 The inner boundary injects an isotropic wind at `Ymin` with density
