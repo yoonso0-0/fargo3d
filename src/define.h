@@ -98,6 +98,7 @@
 #define ENERGYRAD 16384L
 #define DIFFCOEF 32768L
 #define QPLUS 65536L
+#define TRACER 131072L
 
 /////////////////////////////////////////////////////
 //Definitions relative to Fine Grain Monitoring 

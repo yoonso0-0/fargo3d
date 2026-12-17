@@ -66,6 +66,8 @@ void X_advection (Field *Vx_t, real dt) {
   TransportX(Density, Qs, Vx_t, dt);
 }
 
+// Each tracer sweep precedes the density update so DivideByRho reconstructs
+// the pre-sweep mass fraction and the tracer uses the gas mass flux.
 void transport(real dt){
 
 #ifdef X
@@ -97,6 +99,9 @@ void transport(real dt){
 #ifdef ADIABATIC
     TransportZ(Energy, Qs, dt);
 #endif
+#ifdef PASSIVE_TRACER
+    TransportZ(Tracer, Qs, dt);
+#endif
     TransportZ(Density, Qs, dt);
   }
 #endif
@@ -121,6 +126,9 @@ void transport(real dt){
 #endif
 #ifdef ADIABATIC
     TransportY(Energy, Qs, dt);
+#endif
+#ifdef PASSIVE_TRACER
+    TransportY(Tracer, Qs, dt);
 #endif
     TransportY(Density, Qs, dt);
   }

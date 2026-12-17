@@ -52,6 +52,9 @@ void RestartStretch (Field *field, int n) {
 
 void StretchOutput (int n) {
   RestartStretch(Density, n);
+#ifdef PASSIVE_TRACER
+  RestartStretch(Tracer, n);
+#endif
 #ifdef X	
   RestartStretch(Vx, n);
 #endif

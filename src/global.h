@@ -117,6 +117,9 @@ Field *DensStar;
 Field *Qs;
 
 Field *Density;
+#ifdef PASSIVE_TRACER
+Field *Tracer;
+#endif
 Field *Energy;
 Field *Pressure;
 

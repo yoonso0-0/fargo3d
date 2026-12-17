@@ -251,6 +251,10 @@ void comm_gpu (int options) {
     special[i] = 0;
   if (options & DENS)
     f[nvar++] = Density;
+#ifdef PASSIVE_TRACER
+  if (options & TRACER)
+    f[nvar++] = Tracer;
+#endif
   if (options & ENERGY)
     f[nvar++] = Energy;
 #ifdef X

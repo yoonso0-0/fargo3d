@@ -99,6 +99,9 @@ struct fluid {
   int Fluidtype;
   struct field2D *VxMed;
   struct field *Density;
+#ifdef PASSIVE_TRACER
+  struct field *Tracer;
+#endif
   struct field *Energy;
   struct field *Vx;
   struct field *Vx_temp;

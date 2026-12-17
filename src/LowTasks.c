@@ -12,6 +12,9 @@ void prs_error(char *string){
 
 int PrimitiveVariables () {
   int var=DENS;
+#ifdef PASSIVE_TRACER
+  var |= TRACER;
+#endif
 #ifdef ADIABATIC
   var |= ENERGY;
 #endif
@@ -566,6 +569,9 @@ void SelectFluid(int n) {
   //Function for selecting the current fluid
   Fluidtype = Fluids[n]->Fluidtype;
   Density = Fluids[n]->Density;
+#ifdef PASSIVE_TRACER
+  Tracer = Fluids[n]->Tracer;
+#endif
   Energy = Fluids[n]->Energy;
   VxMed = Fluids[n]->VxMed;
 #ifdef X
@@ -833,6 +839,9 @@ int RestartSimulation(int n) {
     __Restart = RestartVTK;
   }
   __Restart(Density, n);
+#ifdef PASSIVE_TRACER
+  __Restart(Tracer, n);
+#endif
 #ifdef X
   __Restart(Vx, n);
 #endif
@@ -855,6 +864,9 @@ int RestartSimulation(int n) {
   offset = 0; //We start at the begining of the file
   
   offset = ParallelIO(Density, n, MPI_MODE_RDONLY, offset,FALSE);
+#ifdef PASSIVE_TRACER
+  offset = ParallelIO(Tracer, n, MPI_MODE_RDONLY, offset, FALSE);
+#endif
   if(Fluidtype != DUST)  offset = ParallelIO(Energy, n, MPI_MODE_RDONLY, offset,FALSE);
 #ifdef X
   offset = ParallelIO(Vx, n, MPI_MODE_RDONLY, offset,FALSE);

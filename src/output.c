@@ -621,6 +621,10 @@ void WriteOutputs(int type) {
  
   if (WRITEDENSITY)
     offset = ParallelIO(Density, TimeStep, MPI_MODE_WRONLY|MPI_MODE_CREATE, offset,writeoffset);
+#ifdef PASSIVE_TRACER
+  if (WRITEDENSITY)
+    offset = ParallelIO(Tracer, TimeStep, MPI_MODE_WRONLY|MPI_MODE_CREATE, offset, writeoffset);
+#endif
   if (WRITEENERGY)
         if(Fluidtype != DUST) offset = ParallelIO(Energy, TimeStep, MPI_MODE_WRONLY|MPI_MODE_CREATE, offset,writeoffset);
 #ifdef X
@@ -667,6 +671,10 @@ void WriteOutputs(int type) {
 #ifndef MPIIO
   if (WRITEDENSITY)
     __WriteField(Density, TimeStep);
+#ifdef PASSIVE_TRACER
+  if (WRITEDENSITY)
+    __WriteField(Tracer, TimeStep);
+#endif
   if (WRITEENERGY)
     if(Fluidtype != DUST) __WriteField(Energy, TimeStep);
 #ifdef MHD //MHD is 3D.
