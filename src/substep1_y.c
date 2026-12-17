@@ -252,6 +252,7 @@ void SubStep1_y_cpu (real dt) {
 #endif //END CYLINDRICAL
 
 #ifdef SPHERICAL
+#ifdef X
 #ifdef KEPLERIAN_MESH_WEIGHTS
 	vphi_c = 0.5*(vx_half[ll] + vx_half[llxp]) + ymed(j)*sin(zmed(k))*OMEGAFRAME;
 	vphi_m = 0.5*(vx_half[llym] + vx_half[llxp-pitch]) + ymed(j-1)*sin(zmed(k))*OMEGAFRAME;
@@ -265,6 +266,9 @@ void SubStep1_y_cpu (real dt) {
 	vphi_c = 0.5*(vx_half[ll] + vx_half[llxp]);
 	vphi_m = 0.5*(vx_half[llym] + vx_half[llxp-pitch]);
 	vphi = wy_c*vphi_c + wy_m*vphi_m + ymin(j)*sin(zmed(k))*OMEGAFRAME;
+#endif
+#else
+	vphi = ymin(j)*sin(zmed(k))*OMEGAFRAME;
 #endif
 	vzz = wy_c*0.5*(vz_half[ll] + vz_half[llzp]) + wy_m*0.5*(vz_half[llym] + vz_half[llzp-pitch]);
 	vy_temp[ll] += (vphi*vphi + vzz*vzz)/ymin(j)*dt;

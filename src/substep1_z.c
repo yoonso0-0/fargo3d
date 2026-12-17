@@ -194,12 +194,18 @@ void SubStep1_z_cpu (real dt) {
 #endif //END CYLINDRICAL
 	  
 #ifdef SPHERICAL
+#ifdef X
 	vphi = wz_c*0.5*(vx_half[ll] + vx_half[llxp]) + wz_m*0.5*(vx_half[llzm] + vx_half[llxp-stride]);
 	vphi += ymed(j)*sin(zmin(k))*OMEGAFRAME;
+#endif
 	vz_temp[ll] = vz[ll];
 	if(fluidtype != DUST) vz_temp[ll] -= dtOVERrhom*(p[ll]-p[llzm])/(ymed(j)*(zmed(k)-zmed(k-1)));
 
+#ifdef X
 	vz_temp[ll] += vphi*vphi*cos(zmin(k))/(sin(zmin(k))*ymed(j))*dt;
+#else
+	vz_temp[ll] += ymed(j)*OMEGAFRAME*OMEGAFRAME*sin(zmin(k))*cos(zmin(k))*dt;
+#endif
 
 #ifdef POTENTIAL
 	vz_temp[ll] -= (pot[ll]-pot[llzm]) * dt / (ymed(j)*(zmed(k)-zmed(k-1)));
